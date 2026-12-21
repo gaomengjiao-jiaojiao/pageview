@@ -67,7 +67,7 @@ const cardState = {
   offset: 0,
   limit: 20,
   total: 0,
-  filter: { card_first_type: 0, card_second_type: 0, card_status: 0, card_name: '' },
+  filter: { card_first_type: 0, card_second_type: 0, card_status: 0, card_name: '', card_id: '' },
 };
 
 function getExtFromName(name) {
@@ -132,6 +132,10 @@ async function loadCardList() {
     card_name: cardState.filter.card_name || '',
     pagination: { offset: cardState.offset, limit: cardState.limit },
   };
+  const cardId = String(cardState.filter.card_id || '').trim();
+  if (cardId) {
+    body.card_id = cardId;
+  }
   try {
     const resp = await appPost(CARD_API.LIST, body);
     const list = (resp.data && resp.data.list) || [];
@@ -447,6 +451,7 @@ function initCards() {
     cardState.filter.card_second_type = document.getElementById('f-second-type').value;
     cardState.filter.card_status = document.getElementById('f-status').value;
     cardState.filter.card_name = document.getElementById('f-name').value.trim();
+    cardState.filter.card_id = document.getElementById('f-card-id-filter').value.trim();
     cardState.offset = 0;
     loadCardList();
   });
@@ -455,7 +460,8 @@ function initCards() {
     document.getElementById('f-second-type').value = '0';
     document.getElementById('f-status').value = '0';
     document.getElementById('f-name').value = '';
-    cardState.filter = { card_first_type: 0, card_second_type: 0, card_status: 0, card_name: '' };
+    document.getElementById('f-card-id-filter').value = '';
+    cardState.filter = { card_first_type: 0, card_second_type: 0, card_status: 0, card_name: '', card_id: '' };
     cardState.offset = 0;
     loadCardList();
   });
